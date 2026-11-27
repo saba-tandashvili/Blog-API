@@ -24,7 +24,7 @@ module.exports = function errorHandler(error, req, res, next) {
     return res.status(503).json({
       success: false,
       error: {
-        message: "Database unavailable. Check that PostgreSQL is running and DATABASE_URL has the correct host, database, and credentials."
+        message: "PostgreSQL is not running right now. (sorry beqa)"
       }
     });
   }
