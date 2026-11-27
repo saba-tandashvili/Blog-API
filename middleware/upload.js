@@ -4,7 +4,8 @@ const crypto = require("node:crypto");
 const multer = require("multer");
 const HttpError = require("../utils/http-error");
 
-const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || "uploads");
+const defaultUploadDirectory = process.env.VERCEL ? "/tmp/uploads" : "uploads";
+const uploadDirectory = path.resolve(process.env.UPLOAD_DIR || defaultUploadDirectory);
 fs.mkdirSync(uploadDirectory, { recursive: true });
 
 const storage = multer.diskStorage({
