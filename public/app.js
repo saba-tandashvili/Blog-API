@@ -176,7 +176,7 @@ async function loadPosts({ reset = false } = {}) {
     elements.loadMore.hidden = state.page >= state.pages || posts.length === 0;
   } catch (error) {
     const message = error.status >= 500
-      ? "Stories couldn't be loaded. Check that PostgreSQL is running and that DATABASE_URL in your .env has the correct database credentials, then try again."
+      ? "PostgreSQL is not running right now. (sorry beqa)"
       : error.message;
     elements.grid.innerHTML = `<div class="error-state">${escapeHtml(message)}<br><br><button class="button button-outline" type="button" data-retry>Try again</button></div>`;
   }
