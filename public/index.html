@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Fieldnotes — stories worth sharing</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark">f.</span>
+        <span>fieldnotes</span>
+      </a>
+      <form class="search-form" id="search-form">
+        <label class="sr-only" for="search-input">Search stories</label>
+        <input id="search-input" type="search" placeholder="Search stories">
+        <button class="search-button" type="submit" aria-label="Search">⌕</button>
+      </form>
+      <nav class="header-actions" aria-label="Account">
+        <button class="button button-quiet" id="auth-button" type="button">Sign in</button>
+        <button class="button button-dark" id="write-button" type="button">Write a story <span>↗</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little space for big ideas</p>
+          <h1>Stories make<br>the world <em>closer.</em></h1>
+          <p class="hero-description">A thoughtful corner of the internet for things worth reading, making, and sharing.</p>
+          <a class="hero-link" href="#stories">Explore the stories <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card art-card-back"></div>
+          <div class="art-card art-card-front">
+            <span class="art-card-label">NOTES FROM<br>THE EVERYDAY</span>
+            <span class="art-card-mark">✳</span>
+            <span class="art-card-number">No. 01 — 2025</span>
+          </div>
+          <div class="art-leaf leaf-one"></div>
+          <div class="art-leaf leaf-two"></div>
+          <div class="art-leaf leaf-three"></div>
+        </div>
+      </section>
+
+      <section class="stories-section" id="stories">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The reading room</p>
+            <h2>Latest stories<span class="heading-dot">.</span></h2>
+          </div>
+          <p class="section-note">Fresh perspectives, from people like you.</p>
+        </div>
+        <div class="story-grid" id="story-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon">✳</span>
+          <h3 id="empty-title">No stories just yet</h3>
+          <p id="empty-message">Be the first to share something worth reading.</p>
+          <button class="button button-dark" id="empty-write-button" type="button">Write the first story</button>
+        </div>
+        <div class="load-more-wrap">
+          <button class="button button-outline" id="load-more" type="button" hidden>Load more stories <span>↓</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/"><span class="brand-mark">f.</span><span>fieldnotes</span></a>
+      <p>Made for curious minds.</p>
+      <a class="text-link" href="/health" target="_blank" rel="noreferrer">System status ↗</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="dialog auth-dialog" id="auth-dialog">
+      <button class="dialog-close" type="button" data-close="auth-dialog" aria-label="Close">×</button>
+      <p class="eyebrow" id="auth-eyebrow">Welcome back</p>
+      <h2 id="auth-title">Sign in to Fieldnotes</h2>
+      <p class="dialog-intro" id="auth-intro">Pick up where you left off, or join the conversation.</p>
+      <form class="form-stack" id="auth-form">
+        <label id="name-field" hidden>
+          Your name
+          <input name="name" type="text" minlength="2" maxlength="80" autocomplete="name">
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password">
+        </label>
+        <button class="button button-dark button-wide" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <button class="switch-link" id="auth-switch" type="button">New here? Create an account</button>
+    </dialog>
+
+    <dialog class="dialog compose-dialog" id="compose-dialog">
+      <button class="dialog-close" type="button" data-close="compose-dialog" aria-label="Close">×</button>
+      <p class="eyebrow">Your words, your space</p>
+      <h2>Write a story</h2>
+      <p class="dialog-intro">A good story doesn't need to be long. It just needs to be yours.</p>
+      <form class="form-stack" id="compose-form">
+        <label>
+          Title
+          <input name="title" type="text" required minlength="3" maxlength="200" placeholder="Give your story a title">
+        </label>
+        <label>
+          Your story
+          <textarea name="content" required maxlength="50000" rows="8" placeholder="What's on your mind?"></textarea>
+        </label>
+        <label>
+          Cover image <span class="label-hint">Optional · JPG, PNG, WebP or GIF</span>
+          <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        </label>
+        <button class="button button-dark button-wide" type="submit">Publish story <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <dialog class="dialog story-dialog" id="story-dialog">
+      <button class="dialog-close" type="button" data-close="story-dialog" aria-label="Close">×</button>
+      <div id="story-detail"></div>
+    </dialog>
+  </body>
+</html>

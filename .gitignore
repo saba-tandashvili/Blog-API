@@ -1,0 +1,7 @@
+node_modules/
+.env
+uploads/
+coverage/
+npm-debug.log*
+BlogPlatformAPI/
+render.yaml
